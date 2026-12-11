@@ -134,15 +134,21 @@ if os.path.isfile(mcss):
     else:
         print('mobile.css: hero-height rule not found (design may have changed it)')
 
-# assets (additive: never delete assets/instagram/ or other repo-only files)
+# assets (additive: never delete assets/instagram/ or other repo-only files).
+# Content-only exports (e.g. the Dec 2026 award-copy update) ship NO assets/
+# folder: the repo's already-committed assets carry over, so just skip the copy.
 adir = os.path.join(REPO, 'assets')
 os.makedirs(adir, exist_ok=True)
 n_assets = 0
-for f in os.listdir(os.path.join(EX, 'assets')):
-    sp = os.path.join(EX, 'assets', f)
-    if os.path.isfile(sp):
-        shutil.copy(sp, os.path.join(adir, f)); n_assets += 1
-print(f'assets synced: {n_assets}')
+ex_assets = os.path.join(EX, 'assets')
+if os.path.isdir(ex_assets):
+    for f in os.listdir(ex_assets):
+        sp = os.path.join(ex_assets, f)
+        if os.path.isfile(sp):
+            shutil.copy(sp, os.path.join(adir, f)); n_assets += 1
+    print(f'assets synced: {n_assets}')
+else:
+    print('assets: no assets/ in export (content-only update) — repo assets kept')
 
 # Downscale the "Choose Your Coverage" diagram PNGs. The design ships them at
 # 1024x1024 (~900KB), but they display ~310px wide; at full size iOS Safari hits
